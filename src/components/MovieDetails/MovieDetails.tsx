@@ -51,12 +51,7 @@ export default  function MovieDetails({type, data}: Props){
         if(!user) return
 
         try {
-            const res = await fetch(`${URL}/api/favorite`,{
-                method: "POST",
-                credentials: "include",
-                headers: {"Content-Type": "application/json"},
-                body: JSON.stringify({type, id: data})
-            })
+            const res = await loadMovies({type, data})
 
             if (res.ok) {
                 setFavorites(prev => [...(prev ?? []), { id: data, media_type: type }]);
@@ -71,10 +66,7 @@ export default  function MovieDetails({type, data}: Props){
         if(!user) return
 
         try {
-            const res = await fetch(`${URL}/api/favorite/${type}/${data}`,{
-                method: "DELETE",
-                credentials: "include",
-            })
+            const res = await getAllFavoriteMovies();
 
             if (!res.ok) return
 
