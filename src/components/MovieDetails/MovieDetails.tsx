@@ -3,12 +3,12 @@ import {isMediaType, type MovieDetailsType} from "../../share/types/MovieCart.ts
 import '../MovieDetails/profile-module.css'
 import Loading from "../Loading/Loading.tsx";
 import {useAuth} from "../../context/AuthContext.tsx";
+import {getAllFavoriteMovies, loadMovies} from "../../api/favorites.ts"
 
 type Props = {
     type: string | undefined;
     data: string | undefined;
 }
-const URL = import.meta.env.VITE_URL;
 
 export default  function MovieDetails({type, data}: Props){
     const [favorites, setFavorites] = useState<any[]>([]);
@@ -17,47 +17,23 @@ export default  function MovieDetails({type, data}: Props){
     const {user} = useAuth();
 
     useEffect(() => {
-        if (!type || !data) return;
-        async function loadMovies(){
-            try{
-                const res = await fetch(`${URL}/api/${type}/${data}`,
-                    {credentials: "include",})
-                    .finally(()=>setLoading(false));
-
-                const dataRes = await res.json();
-
-                if (!res.ok) await dataRes.error
-
-                setMovie(dataRes.results)
-            }catch(err){
-                console.log(err);
-            }
+        const allMovies = async () => {
+           const res = await loadMovies({type, data})
+               .finally(() => setLoading(false))
+            setMovie(res)
         }
-        void loadMovies();
+        void allMovies()
     }, [type, data, user])
 
     useEffect(()=>{
         if(!user) return;
 
-        async function getAllFavoriteMovies(){
-            try{
-                const res = await fetch(`${URL}/api/favorites`,{
-                    credentials: "include",
-                })
-
-                const dataRes = await res.json();
-
-                if(res.ok){
-                    setFavorites(dataRes.movies ?? [])
-                }else{
-                    console.log(dataRes.error)
-                }
-            }catch{
-                console.log();
-            }
+        const favMovies = async () => {
+            const res = await getAllFavoriteMovies().finally(()=>setLoading(false))
+            setFavorites(res)
         }
-        void getAllFavoriteMovies()
 
+        void favMovies()
     },[user])
 
     const isFavorite = isMediaType(type) && favorites?.some(

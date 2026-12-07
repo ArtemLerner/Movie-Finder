@@ -7,7 +7,7 @@ import initDB from "./db";
 import cookieParser from "cookie-parser";
 
 
-const PORT = process.env.PORT || 3000;
+const PORT = process.env.PORT || 3001;
 const app = express();
 
 
@@ -22,7 +22,6 @@ app.use(express.json());
 
 
 
-
 app.get('/api/health', (_req, res) => {
     res.json({status: 'OK'});
 })
@@ -33,7 +32,7 @@ app.use('/auth', auth);
 
 initDB().then(() => {
     app.listen(PORT, ()=>{
-        console.log('Server started on port 3000');
+        console.log('Server started on port 3001');
     });
 })
 
