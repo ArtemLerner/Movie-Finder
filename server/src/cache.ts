@@ -1,0 +1,27 @@
+import Redis from "ioredis";
+
+
+export const redis = new Redis(
+    process.env.REDIS_URL ?? "redis://localhost:6379"
+)
+
+redis.on("error", (e)=> console.error('Redis:', e.message))
+
+
+export async function cached<T>(
+    key: string,
+    tll: number,
+    fetcher: () => Promise<T>
+): Promise<T>{
+    try{
+        const res = await redis.get(key)
+        if (res) return JSON.parse(res) as T
+    }catch {}
+
+    const data = await fetcher();
+
+    if(data != null){
+        await redis.set(key, JSON.stringify(data), 'EX', tll)
+    }
+    return data
+}

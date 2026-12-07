@@ -7,6 +7,9 @@ import rateLimit from "express-rate-limit";
 import {isAuth} from "../middleware/isAuth";
 import {validate} from "../middleware/validate";
 import {credentials, credentialsVarify} from "../schemas";
+import {cached} from "../cache";
+
+
 
 const limit = rateLimit({
     windowMs: 60 * 1000,
