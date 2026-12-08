@@ -2,7 +2,13 @@ import Redis from "ioredis";
 
 
 export const redis = new Redis(
-    process.env.REDIS_URL ?? "redis://localhost:6379"
+    process.env.REDIS_URL ?? "redis://localhost:6379",
+    {
+        enableOfflineQueue: false,
+        maxRetriesPerRequest: 1,
+        connectTimeout: 2000,
+        retryStrategy: (n) => Math.min(n * 500, 5000),
+    }
 )
 
 redis.on("error", (e)=> console.error('Redis:', e.message))

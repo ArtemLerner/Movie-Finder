@@ -14,7 +14,7 @@ const app = express();
 app.set('trust proxy', 1);
 
 app.use(cors({
-    origin: ['http://localhost:5173', 'http://localhost:5174', 'http://localhost:5175', 'https://movie-finder-one-zeta.vercel.app'],
+    origin: ['http://localhost:5173', 'http://localhost:5174', 'http://localhost:5175', 'https://movie-finder-one-zeta.vercel.app', 'https://movie-finder.artemlerner.biz.ua'],
     credentials: true,
 }));
 app.use(cookieParser())

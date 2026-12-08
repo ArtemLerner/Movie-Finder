@@ -6,8 +6,8 @@ import {useAuth} from "../../context/AuthContext.tsx";
 import {addFavorite, removeFavorite , getAllFavoriteMovies, loadMovies} from "../../api/favorites.ts"
 
 type Props = {
-    type: string;
-    data: string;
+    type: string | undefined;
+    data: string | undefined;
 }
 
 export default function MovieDetails({type, data}: Props){
