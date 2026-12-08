@@ -11,6 +11,14 @@ export const redis = new Redis(
     }
 )
 
+setInterval(async () => {
+    try {
+        await redis.ping();
+    } catch{
+        console.error("Ping failed:");
+    }
+}, 4 * 60 * 1000);
+
 redis.on("error", (e)=> console.error('Redis:', e.message))
 
 

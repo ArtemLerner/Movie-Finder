@@ -69,8 +69,6 @@ export default function MovieDetails({type, data}: Props){
             if(typeof type === "string" && typeof data === "string" ){
                 await removeFavorite(type, data);
             }
-
-
             setFavorites(prev =>
                 prev.filter(m => !(String(m.id) === data && m.media_type === type))
             );

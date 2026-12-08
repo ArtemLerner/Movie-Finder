@@ -52,7 +52,7 @@ export default function Profile() {
 
                         <section className="profile__favorites">
                             <h2>Favorite movies</h2>
-                            {favorites  ?
+                            {favorites.length ?
                                 <ul className="movie-list " >
                                 <div className="movies-grid">
                                     {favorites.map(movie =>
