@@ -1,3 +1,4 @@
+
 const TMDB_TOKENT = import.meta.env.TMDB_TOKENT;
 const BASE_URL: string =  import.meta.env.VITE_URL + '/api/';
 
@@ -52,3 +53,8 @@ export async function SearchMovies(query: string){
     return data.results;
 
 }
+
+setInterval(async ()=>{
+    await fetch(`${BASE_URL}health`)
+    console.log('hi health')
+}, 4 * 60 * 1000)
