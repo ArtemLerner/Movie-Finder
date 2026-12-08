@@ -5,8 +5,9 @@ import movies from './routes/movies';
 import auth from "./routes/auth";
 import initDB from "./db";
 import cookieParser from "cookie-parser";
+import Redis from "ioredis"
 
-
+const redis = new Redis
 const PORT = process.env.PORT || 3001;
 const app = express();
 
@@ -21,10 +22,16 @@ app.use(cookieParser())
 app.use(express.json());
 
 
+app.get("/api/health", async (_req, res) => {
+    try {
+        await redis.ping();
+        res.json({ status: "OK", redis: "up" });
+    } catch {
+        res.status(503).json({ status: "DEGRADED", redis: "down" });
+    }
+});
 
-app.get('/api/health', (_req, res) => {
-    res.json({status: 'OK'});
-})
+
 
 app.use('/api', movies);
 app.use('/auth', auth);
