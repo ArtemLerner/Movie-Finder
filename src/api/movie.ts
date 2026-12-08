@@ -1,4 +1,4 @@
-const TMDB_TOKENT = import.meta.env.VITE_TMDB_TOKENT;
+const TMDB_TOKENT = import.meta.env.TMDB_TOKENT;
 const BASE_URL: string =  import.meta.env.VITE_URL + '/api/';
 
 export type timeWindow = 'day' | 'week';
@@ -27,6 +27,7 @@ export async function AllMoviesApi(MediaType: MediaType){
         const data = await response.json();
         return data.results;
 }
+
 export async function getAllFavorites(){
         const res = await fetch(`${BASE_URL}favorites`,{
             credentials: "include",
