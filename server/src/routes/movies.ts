@@ -53,8 +53,8 @@ router.get("/:type/:id"
 
     try{
         res.json({results: await FindByID(id, type) });
-    }catch(e){
-        console.error(e);
+    }catch{
+        res.status(500).json('Movie not found')
     }
 })
 

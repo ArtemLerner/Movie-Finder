@@ -16,18 +16,18 @@ redis.on("error", (e)=> console.error('Redis:', e.message))
 
 export async function cached<T>(
     key: string,
-    tll: number,
+    ttl: number,
     fetcher: () => Promise<T>
 ): Promise<T>{
     try{
         const res = await redis.get(key)
         if (res) return JSON.parse(res) as T
-    }catch {}
+    }catch{}
 
     const data = await fetcher();
 
     if(data != null){
-        await redis.set(key, JSON.stringify(data), 'EX', tll)
+        await redis.set(key, JSON.stringify(data), 'EX', ttl).catch()
     }
     return data
 }

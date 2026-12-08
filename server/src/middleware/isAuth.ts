@@ -19,7 +19,10 @@ export async function isAuth(req: express.Request, res: express.Response, next: 
 
         user = result.rows[0];
 
-        if(!user) res.status(401).json({ message: "User not found" });
+        if(!user){
+            res.status(401).json({ message: "User not found" });
+            return
+        }
 
         res.locals.user = user;
         next();

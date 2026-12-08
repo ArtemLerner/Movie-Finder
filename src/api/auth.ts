@@ -10,7 +10,6 @@ export async function checkMe(): Promise<User | null> {
 }
 
 export async function signIn(regEmail: string, regPassword: string){
-    try {
         const res = await fetch(`${BASE_URL}register`, {
             method: "POST",
             credentials: "include",
@@ -18,16 +17,14 @@ export async function signIn(regEmail: string, regPassword: string){
             body: JSON.stringify({email: regEmail, password: regPassword})
         })
         const data = await res.json();
-        if (res.ok) {
-            return data
-        }
-    }catch(err) {
-        console.log(err);
-    }
+
+        if (!res.ok) throw new Error(data.message || data.error)
+
+        return data
 }
 
 export async function logIn(loginEmail: string, loginPassword: string){
-    try {
+
         const res = await fetch(`${BASE_URL}login`, {
             method: "POST",
             credentials: "include",
@@ -37,16 +34,9 @@ export async function logIn(loginEmail: string, loginPassword: string){
 
         const data = await res.json();
 
-        if (res.ok) {
+        if (!res.ok) throw new Error(data.message || data.error)
 
             return data
-        } else {
-            return (data.error || data.message || 'Email already exists');
-        }
-
-    } catch (err) {
-        return ("Не удалось связаться с сервером."+ err);
-    }
 }
 
 export async function verify(regEmail:string, token:string){

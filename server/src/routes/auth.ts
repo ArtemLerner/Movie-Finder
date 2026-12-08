@@ -7,7 +7,6 @@ import rateLimit from "express-rate-limit";
 import {isAuth} from "../middleware/isAuth";
 import {validate} from "../middleware/validate";
 import {credentials, credentialsVarify} from "../schemas";
-import {cached} from "../cache";
 
 
 
@@ -170,18 +169,20 @@ router.post('/verify-e'
              }else{
                  const result = await pool.query(
                      `WITH moved AS (
-                     DELETE FROM users_pending
-                     WHERE email = $1
+                     DELETE FROM users_pending 
+                     WHERE email = $1 AND email_token $2
                        AND created_at > now() - interval '10 minutes'
                          RETURNING email, password
                          )
                      INSERT INTO users (email, password, email_verified)
                      SELECT email, password, true FROM moved
-                     RETURNING id, email, email_verified`,
-                     [email]
+                     RETURNING id, email`,
+                     [email, token]
                  );
 
                  const user = result.rows[0];
+
+                 if(!result.rows.length) return res.status(400)
 
                  return res.status(200).json({ user });
              }

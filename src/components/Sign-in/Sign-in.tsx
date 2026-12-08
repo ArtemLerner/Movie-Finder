@@ -78,11 +78,11 @@ export default function SignIn() {
     async function handleLoginSubmit(e: React.FormEvent) {
         e.preventDefault();
         setLoginError("");
-        queryClient.clear();
         await logIn(loginEmail, loginPassword)
-            .then((data) => {
-                if(data){
-                    setUser(data)
+            .then((user) => {
+                if(user){
+                    queryClient.clear();
+                    setUser(user)
                     nav("/profile");
                 }else{
                     setPopup(false);
@@ -109,6 +109,9 @@ export default function SignIn() {
             setPopup(false);
             return false
         }
+    }
+    const onCancel = () =>{
+        setToast(false)
     }
 
 
@@ -182,6 +185,7 @@ export default function SignIn() {
                         {loginError && <p style={{ color: "red", fontSize: "14px" }}>{loginError}</p>}
 
                         <button type={"submit"}>submit</button>
+
                     </form>
                 }
             </div>
@@ -192,7 +196,7 @@ export default function SignIn() {
                         <div className="success-icon">✓</div>
                         <h1>Registration successful!</h1>
                         <p>Your account has been created. You can now log in.</p>
-                        <button onClick={() => setToast(false)}>Log in</button>
+                        <button type="button" onClick={onCancel}>Cancel</button>
                     </div>
                 </div>
                 : ''}
