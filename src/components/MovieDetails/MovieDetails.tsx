@@ -3,14 +3,14 @@ import {isMediaType, type MovieDetailsType} from "../../share/types/MovieCart.ts
 import '../MovieDetails/profile-module.css'
 import Loading from "../Loading/Loading.tsx";
 import {useAuth} from "../../context/AuthContext.tsx";
-import {getAllFavoriteMovies, loadMovies} from "../../api/favorites.ts"
+import {addFavorite, removeFavorite , getAllFavoriteMovies, loadMovies} from "../../api/favorites.ts"
 
 type Props = {
-    type: string | undefined;
-    data: string | undefined;
+    type: string;
+    data: string;
 }
 
-export default  function MovieDetails({type, data}: Props){
+export default function MovieDetails({type, data}: Props){
     const [favorites, setFavorites] = useState<any[]>([]);
     const [loading, setLoading] = useState<boolean>(true);
     const [movie, setMovie] = useState<MovieDetailsType | null>(null);
@@ -51,11 +51,9 @@ export default  function MovieDetails({type, data}: Props){
         if(!user) return
 
         try {
-            const res = await loadMovies({type, data})
+            await addFavorite(type, data)
 
-            if (res.ok) {
-                setFavorites(prev => [...(prev ?? []), { id: data, media_type: type }]);
-            }
+            setFavorites(prev => [...(prev ?? []), { id: data, media_type: type }]);
 
         }catch(err){
             console.log(err);
@@ -66,9 +64,7 @@ export default  function MovieDetails({type, data}: Props){
         if(!user) return
 
         try {
-            const res = await getAllFavoriteMovies();
-
-            if (!res.ok) return
+            await removeFavorite(type, data);
 
             setFavorites(prev =>
                 prev.filter(m => !(String(m.id) === data && m.media_type === type))
