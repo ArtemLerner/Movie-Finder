@@ -8,4 +8,4 @@ jobs:
     runs-on: ubuntu-latest
     steps:
       - name: Ping health endpoint
-        run: curl -fsS https://your-app.onrender.com/api/health || exit 0
+        run: curl -fsS https://movie-finder.artemlerner.biz.ua/api/health || exit 0
