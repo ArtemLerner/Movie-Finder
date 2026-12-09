@@ -1,43 +1,38 @@
 import Redis from "ioredis";
 
-type RefreshTask<T> = {
+export const redis = new Redis(process.env.REDIS_URL ?? "redis://localhost:6379");
+
+const timers = new Set<string>();
+
+export async function cached<T>({
+                                    key,
+                                    ttl,
+                                    intervalMs,
+                                    fetcher,
+                                }: {
     key: string;
     ttl: number;
-    intervalMs: number;
+    intervalMs?: number;
     fetcher: () => Promise<T>;
-};
-
-export const redis = new Redis(
-    process.env.REDIS_URL ?? "redis://localhost:6379",
-    {
-        enableOfflineQueue: false,
-        maxRetriesPerRequest: 1,
-        connectTimeout: 2000,
-        retryStrategy: (n) => Math.min(n * 500, 5000),
+}): Promise<T> {
+    if (intervalMs && !timers.has(key)) {
+        timers.add(key);
+        setInterval(async () => {
+            try {
+                const fresh = await fetcher();
+                if (fresh != null) {
+                    await redis.set(key, JSON.stringify(fresh), "EX", ttl);
+                }
+            } catch {}
+        }, intervalMs).unref?.();
     }
-)
 
-redis.on("error", (e)=> console.error('Redis:', e.message))
-const jobs = new Map<string, NodeJS.Timeout>();
+    const hit = await redis.get(key);
+    if (hit) return JSON.parse(hit) as T;
 
-export async function cached<T>({key, ttl, intervalMs, fetcher}: RefreshTask<T>){
-
-    if(jobs.has(key)) throw new Error
-
-    const run = async ()=>{
-        try{
-            const data = await fetcher();
-            if(data != null){
-                await redis.set(key, JSON.stringify(data), 'EX', ttl).catch()
-            }
-        }catch{
-            console.warn("cache read failed:");
-        }
+    const data = await fetcher();
+    if (data != null) {
+        await redis.set(key, JSON.stringify(data), "EX", ttl);
     }
-    void run()
-
-    const timer = setInterval(run, intervalMs)
-
-    timer.unref?.();
-    jobs.set(key, timer);
+    return data;
 }
