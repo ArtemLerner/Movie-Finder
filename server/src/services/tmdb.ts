@@ -15,7 +15,7 @@ export type MovieCartType = {
 }
 
 export async function Movie(mediaType: MediaType, timeWindow: timeWindow) {
-    return cached(`tmdb:trending:${mediaType}:${timeWindow}`, 600, async ()=>{
+    return cached({key: `tmdb:trending:${mediaType}:${timeWindow}`, ttl: 600, intervalMs: 90_000, fetcher: async ()=>{
         try{
             const response = await fetch(
                 `${BASE}trending/${mediaType}/${timeWindow}?language=en-US`, {
@@ -27,11 +27,13 @@ export async function Movie(mediaType: MediaType, timeWindow: timeWindow) {
         }catch (error){
             console.error(error);
         }
-    })
+    }})
 }
 
+
+
 export async function SearchMovies(query: string) {
-    return cached(`tmdb:search:multi?query=${encodeURIComponent(query)}`, 600, async ()=>{
+    return cached({key:`tmdb:search:multi?query=${encodeURIComponent(query)}`,ttl: 600,intervalMs: 90000, fetcher: async ()=>{
         try {
             const res = await fetch(
                 `${BASE}search/multi?query=${encodeURIComponent(query)}`, {
@@ -43,11 +45,11 @@ export async function SearchMovies(query: string) {
         } catch{
             console.log('Error fetching search results');
         }
-    })
+    }})
 }
 
 export async function FindByID(movieId: string, type :MediaType) {
-    return cached(`tmdb:${type}:${movieId}`, 86400, async ()=> {
+    return cached({key:`tmdb:${type}:${movieId}`, ttl:86400, intervalMs: 90000, fetcher: async ()=> {
         try {
             const response = await fetch(
                 `${BASE}${type}/${movieId}?language=en-US`, {
@@ -62,11 +64,11 @@ export async function FindByID(movieId: string, type :MediaType) {
         } catch {
             console.error('MovieDetails error');
         }
-    })
+    }})
 }
 
 export async function getAllMovies(mediaType :MediaType) {
-    return cached(`tmdb:all:${mediaType}`, 3600, async ()=> {
+    return cached({key:`tmdb:all:${mediaType}`, ttl:3600, intervalMs: 90000, fetcher: async ()=> {
         try {
             const response = await fetch(
                 `${BASE}discover/${mediaType}`, {
@@ -82,5 +84,5 @@ export async function getAllMovies(mediaType :MediaType) {
         } catch (error) {
             console.error(error);
         }
-    })
+    }})
 }

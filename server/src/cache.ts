@@ -1,5 +1,11 @@
 import Redis from "ioredis";
 
+type RefreshTask<T> = {
+    key: string;
+    ttl: number;
+    intervalMs: number;
+    fetcher: () => Promise<T>;
+};
 
 export const redis = new Redis(
     process.env.REDIS_URL ?? "redis://localhost:6379",
@@ -11,31 +17,27 @@ export const redis = new Redis(
     }
 )
 
-setInterval(async () => {
-    try {
-        await redis.ping();
-    } catch{
-        console.error("Ping failed:");
-    }
-}, 4 * 60 * 1000);
-
 redis.on("error", (e)=> console.error('Redis:', e.message))
+const jobs = new Map<string, NodeJS.Timeout>();
 
+export async function cached<T>({key, ttl, intervalMs, fetcher}: RefreshTask<T>){
 
-export async function cached<T>(
-    key: string,
-    ttl: number,
-    fetcher: () => Promise<T>
-): Promise<T>{
-    try{
-        const res = await redis.get(key)
-        if (res) return JSON.parse(res) as T
-    }catch{}
+    if(jobs.has(key)) throw new Error
 
-    const data = await fetcher();
-
-    if(data != null){
-        await redis.set(key, JSON.stringify(data), 'EX', ttl).catch()
+    const run = async ()=>{
+        try{
+            const data = await fetcher();
+            if(data != null){
+                await redis.set(key, JSON.stringify(data), 'EX', ttl).catch()
+            }
+        }catch{
+            console.warn("cache read failed:");
+        }
     }
-    return data
+    void run()
+
+    const timer = setInterval(run, intervalMs)
+
+    timer.unref?.();
+    jobs.set(key, timer);
 }
