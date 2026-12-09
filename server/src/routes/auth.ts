@@ -170,14 +170,14 @@ router.post('/verify-e'
                  const result = await pool.query(
                      `WITH moved AS (
                      DELETE FROM users_pending 
-                     WHERE email = $1 AND email_token $2
+                     WHERE email = $1 
                        AND created_at > now() - interval '10 minutes'
                          RETURNING email, password
                          )
                      INSERT INTO users (email, password, email_verified)
                      SELECT email, password, true FROM moved
                      RETURNING id, email`,
-                     [email, token]
+                     [email]
                  );
 
                  const user = result.rows[0];

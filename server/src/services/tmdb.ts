@@ -56,11 +56,10 @@ export async function FindByID(movieId: string, type :MediaType) {
                     headers: {Authorization: `Bearer ${TMDB_TOKENT}`},
                 });
             const data = await response.json();
+            if(response.ok)
 
             data.media_type = type;
-
             return data;
-
         } catch {
             console.error('MovieDetails error');
         }
