@@ -5,9 +5,8 @@ import movies from './routes/movies';
 import auth from "./routes/auth";
 import initDB from "./db";
 import cookieParser from "cookie-parser";
-import Redis from "ioredis"
+import {redis} from "./cache"
 
-const redis = new Redis
 const PORT = process.env.PORT || 3001;
 const app = express();
 
