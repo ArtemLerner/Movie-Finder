@@ -33,7 +33,7 @@ export async function Movie(mediaType: MediaType, timeWindow: timeWindow) {
 
 
 export async function SearchMovies(query: string) {
-    return cached({key:`tmdb:search:multi?query=${encodeURIComponent(query)}`,ttl: 600,intervalMs: 90000, fetcher: async ()=>{
+    return cached({key:`tmdb:search:multi?query=${encodeURIComponent(query)}`,ttl: 600, fetcher: async ()=>{
         try {
             const res = await fetch(
                 `${BASE}search/multi?query=${encodeURIComponent(query)}`, {
@@ -49,17 +49,18 @@ export async function SearchMovies(query: string) {
 }
 
 export async function FindByID(movieId: string, type :MediaType) {
-    return cached({key:`tmdb:${type}:${movieId}`, ttl:86400, intervalMs: 90000, fetcher: async ()=> {
+    return cached({key:`tmdb:${type}:${movieId}`, ttl:86400, fetcher: async ()=> {
         try {
             const response = await fetch(
                 `${BASE}${type}/${movieId}?language=en-US`, {
                     headers: {Authorization: `Bearer ${TMDB_TOKENT}`},
                 });
             const data = await response.json();
-            if(response.ok)
 
-            data.media_type = type;
-            return data;
+            if(response.ok){
+                data.media_type = type;
+                return data;
+            }
         } catch {
             console.error('MovieDetails error');
         }
@@ -67,7 +68,7 @@ export async function FindByID(movieId: string, type :MediaType) {
 }
 
 export async function getAllMovies(mediaType :MediaType) {
-    return cached({key:`tmdb:all:${mediaType}`, ttl:3600, intervalMs: 90000, fetcher: async ()=> {
+    return cached({key:`tmdb:all:${mediaType}`, ttl:3600, fetcher: async ()=> {
         try {
             const response = await fetch(
                 `${BASE}discover/${mediaType}`, {

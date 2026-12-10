@@ -182,7 +182,7 @@ router.post('/verify-e'
 
                  const user = result.rows[0];
 
-                 if(!result.rows.length) return res.status(400)
+                 if(!result.rows.length) return res.status(400).json({ message: 'user not found' })
 
                  return res.status(200).json({ user });
              }
@@ -190,8 +190,6 @@ router.post('/verify-e'
         }catch {
             return res.status(401).json({message: "Invalid fetch"});
         }
-
-
 })
 
 function setAuthCookie(res: express.Response, userId: number) {

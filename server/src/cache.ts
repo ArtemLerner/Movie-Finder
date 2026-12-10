@@ -14,25 +14,31 @@ export async function cached<T>({
     ttl: number;
     intervalMs?: number;
     fetcher: () => Promise<T>;
-}): Promise<T> {
-    if (intervalMs && !timers.has(key)) {
-        timers.add(key);
-        setInterval(async () => {
-            try {
-                const fresh = await fetcher();
-                if (fresh != null) {
-                    await redis.set(key, JSON.stringify(fresh), "EX", ttl);
-                }
-            } catch {}
-        }, intervalMs).unref?.();
+}): Promise<T | number> {
+
+    try{
+        if (intervalMs && !timers.has(key)) {
+            timers.add(key);
+            setInterval(async () => {
+                try {
+                    const fresh = await fetcher();
+                    if (fresh != null) {
+                        await redis.set(key, JSON.stringify(fresh), "EX", ttl);
+                    }
+                } catch {}
+            }, intervalMs).unref?.();
+        }
+
+        const hit = await redis.get(key);
+        if (hit) return JSON.parse(hit) as T;
+
+        const data = await fetcher();
+        if (data != null) {
+            await redis.set(key, JSON.stringify(data), "EX", ttl);
+        }
+        return data;
+    }catch {
+        return 500
     }
 
-    const hit = await redis.get(key);
-    if (hit) return JSON.parse(hit) as T;
-
-    const data = await fetcher();
-    if (data != null) {
-        await redis.set(key, JSON.stringify(data), "EX", ttl);
-    }
-    return data;
 }

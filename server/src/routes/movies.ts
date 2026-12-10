@@ -29,7 +29,7 @@ router.get("/search",
     try{
         res.json({results: await SearchMovies(query)})
     }catch{
-        res.status(201).json({ error: 'Search results not found' });
+        res.status(400).json({ error: 'Search results not found' });
     }
 })
 
@@ -99,10 +99,10 @@ router.get("/favorites", isAuth, async (req, res) => {
                     return res.status(200).json({movies: dataMovies});
 
                 }else {
-                    return res.status(201).json({movies: data.rows[0], error: "No movies found"});
+                    return res.status(401).json({movies: data.rows[0], error: "No movies found"});
                 }
-            }catch(e){
-                return res.status(400).json({ error: "Server error:" + e });
+            }catch{
+                return res.status(400).json({ error: "Server error get favorites" });
             }
     }else {
         return res.status(404).json({ error: "No user found" });
@@ -130,8 +130,8 @@ router.delete("/favorite/:type/:id"
         );
 
         return res.status(200).json({ ok: true });
-    }catch(e){
-        return res.status(400).json({ error: "Server error:" + e });
+    }catch{
+        return res.status(400).json({ error: "Server error delete favorites" });
     }
 })
 
