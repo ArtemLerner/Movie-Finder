@@ -7,6 +7,5 @@ export function useFavorites(){
         queryKey: ['Favorites'],
         queryFn: getAllFavorites,
         select: (data: MovieCartType[]) => data ?? [],
-        staleTime: 60_000,
     })
 }

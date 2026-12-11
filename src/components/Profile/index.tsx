@@ -5,6 +5,8 @@ import Loading from "../Loading/Loading.tsx";
 import MovieCart from "../MovieCart/MovieCart.tsx";
 import {useFavorites} from "../../hooks/useFavorites.ts";
 
+
+
 const userImg = '/profile.svg';
 const VITE_URL = import.meta.env.VITE_URL;
 

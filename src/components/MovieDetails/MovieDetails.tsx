@@ -4,6 +4,7 @@ import '../MovieDetails/profile-module.css'
 import Loading from "../Loading/Loading.tsx";
 import {useAuth} from "../../context/AuthContext.tsx";
 import {addFavorite, removeFavorite , getAllFavoriteMovies, loadMovies} from "../../api/favorites.ts"
+import {useQueryClient} from "@tanstack/react-query";
 
 type Props = {
     type: string | undefined;
@@ -15,6 +16,9 @@ export default function MovieDetails({type, data}: Props){
     const [loading, setLoading] = useState<boolean>(true);
     const [movie, setMovie] = useState<MovieDetailsType | null>(null);
     const {user} = useAuth();
+
+    const queryClient = useQueryClient();
+
 
     useEffect(() => {
         const allMovies = async () => {
@@ -56,6 +60,7 @@ export default function MovieDetails({type, data}: Props){
         }
 
             setFavorites(prev => [...(prev ?? []), { id: data, media_type: type }]);
+            await queryClient.resetQueries({queryKey: ['Favorites']});
 
         }catch(err){
             console.log(err);
@@ -72,6 +77,8 @@ export default function MovieDetails({type, data}: Props){
             setFavorites(prev =>
                 prev.filter(m => !(String(m.id) === data && m.media_type === type))
             );
+            await queryClient.resetQueries({queryKey: ['Favorites']});
+
         }catch(err){
             console.log(err);
         }
