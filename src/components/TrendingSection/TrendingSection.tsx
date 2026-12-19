@@ -23,8 +23,6 @@ export default function TrendingSection({ mediaType }: Props) {
     const [timeWindow, setTimeWindow] = useState<timeWindow>('day')
     const { data: movies = [], isLoading, isError} = useTrending(mediaType,timeWindow)
 
-
-
     return (
         <div className='trending'>
             <div className="trending__header">
@@ -57,7 +55,7 @@ export default function TrendingSection({ mediaType }: Props) {
                         >
                             {movies.map(movie => (
                                 <SwiperSlide key={movie.id}>
-                                    <MovieCart  data={movie} />
+                                    <MovieCart data={movie} />
                                 </SwiperSlide>
                             ))}
                         </Swiper>

@@ -1,5 +1,5 @@
 import { Router } from "express";
-import {FindByID, getAllMovies, Movie, SearchMovies} from "../services/tmdb"
+import {FindByID, getAllMovies, getGenre, Movie, SearchMovies} from "../services/tmdb"
 import {pool} from "../db";
 import {isAuth} from "../middleware/isAuth";
 import {validate} from "../middleware/validate";
@@ -43,6 +43,21 @@ router.get("/all/:mediaType",
     }catch (e){
         res.status(500).json({ error: 'error getting movies list:' + e });
     }
+})
+
+router.get("/genres/:mediaType",
+    validate("params", allParams),
+    async (_req, res) => {
+
+        const { mediaType } = res.locals.params
+
+        try{
+            const genreMovies = await getGenre( mediaType)
+
+            if(res) return res.status(200).json({movies_genre: genreMovies});
+        }catch {
+            throw new Error("not found");
+        }
 })
 
 router.get("/:type/:id"
@@ -134,6 +149,10 @@ router.delete("/favorite/:type/:id"
         return res.status(400).json({ error: "Server error delete favorites" });
     }
 })
+
+
+
+
 
 
 export default router;

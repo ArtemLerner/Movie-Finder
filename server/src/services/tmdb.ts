@@ -86,3 +86,18 @@ export async function getAllMovies(mediaType :MediaType) {
         }
     }})
 }
+
+
+export async function getGenre(mediaType: MediaType){
+    try{
+        const response = await fetch(
+            `${BASE}genre/${mediaType}/list`, {
+                headers: { Authorization: `Bearer ${TMDB_TOKENT}` },
+            });
+
+        const data: object = await response.json();
+        return data;
+    }catch (error){
+        console.error(error);
+    }
+}

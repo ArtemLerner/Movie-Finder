@@ -6,6 +6,7 @@ export const mediaType = z.enum(['movie', 'tv']);
 export const trendingParams = z.object({mediaType, timeWindow})
 export const allParams = z.object({mediaType})
 
+
 export const detailsParams = z.object({
     type: mediaType,
     id: z.coerce.number().int().positive(),
