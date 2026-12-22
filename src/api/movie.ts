@@ -53,3 +53,19 @@ export async function SearchMovies(query: string){
     return data.results;
 
 }
+type Genre = {
+    id: number,
+    name: string
+}
+type GenresResponse = {
+    dataMovie: { genres: Genre[] }
+    dataTv: { genres: Genre[] }
+}
+export async function AllMoviesGenres(){
+    const response = await fetch(
+        `${BASE_URL}genres/`, {
+            headers: { Authorization: `Bearer ${TMDB_TOKENT}` },
+        });
+    const data: GenresResponse = await response.json();
+    return new Array(data);
+}

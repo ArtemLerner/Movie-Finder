@@ -20,4 +20,3 @@ export const validate =
             res.locals[src] = r.data;
             next();
         }
-

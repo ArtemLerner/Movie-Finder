@@ -18,6 +18,7 @@ export function Router() {
                     <Route path="/search" element={<SearchPage/>}/>
                     <Route path="/profile" element={<ProtectedRouter><Profile/></ProtectedRouter>}/>
                     <Route path="/register" element={<GuestRouter><RegisterPage/></GuestRouter>} />
+                    <Route path="/register" element={<GuestRouter><RegisterPage/></GuestRouter>} />
                 </Routes>
             </BrowserRouter>
     )
