@@ -12,6 +12,6 @@ export function useAllGenres(){
     return useQuery({
         queryKey: ['Genres'],
         queryFn: AllMoviesGenres,
-        select: (data: GenresResponse[]) => data ?? [],
+        select: (data: GenresResponse[] | undefined) => data ?? [],
     })
 }

@@ -69,5 +69,7 @@ export async function AllMoviesGenres(){
             });
         const data: GenresResponse = await response.json();
         return new Array(data);
-    } catch (error){ console.error(error) }
+    } catch (error){
+        console.error(error)
+    }
 }
