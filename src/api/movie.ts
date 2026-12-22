@@ -64,7 +64,7 @@ type GenresResponse = {
 export async function AllMoviesGenres(){
     try{
         const response = await fetch(
-            `${BASE_URL}genres/`, {
+            `${BASE_URL}genres`, {
                 headers: { Authorization: `Bearer ${TMDB_TOKENT}` },
             });
         const data: GenresResponse = await response.json();
