@@ -46,7 +46,7 @@ router.get("/all/:mediaType",
 })
 
 
-router.get("/genres/",
+router.get("/genres",
     async (_req, res) => {
         try{
             const genreMovies = await getGenre()
