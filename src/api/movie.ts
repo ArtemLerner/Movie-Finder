@@ -62,10 +62,12 @@ type GenresResponse = {
     dataTv: { genres: Genre[] }
 }
 export async function AllMoviesGenres(){
-    const response = await fetch(
-        `${BASE_URL}genres/`, {
-            headers: { Authorization: `Bearer ${TMDB_TOKENT}` },
-        });
-    const data: GenresResponse = await response.json();
-    return new Array(data);
+    try{
+        const response = await fetch(
+            `${BASE_URL}genres/`, {
+                headers: { Authorization: `Bearer ${TMDB_TOKENT}` },
+            });
+        const data: GenresResponse = await response.json();
+        return new Array(data);
+    } catch (error){ console.error(error) }
 }
