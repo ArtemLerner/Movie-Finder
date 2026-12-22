@@ -2037,3 +2037,57 @@ header::after {
     opacity: 0;
     pointer-events: none;
 }
+
+.filters {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 12px;
+    max-width: var(--content-width);
+    margin: 24px auto 0;
+    padding: 0 var(--gutter);
+}
+
+.filters select {
+    appearance: none;
+    -webkit-appearance: none;
+    min-width: 170px;
+    padding: 11px 40px 11px 16px;
+    font-family: var(--font-body);
+    font-size: 14px;
+    font-weight: 500;
+    color: var(--text);
+    background-color: var(--surface-2);
+    background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='12' height='8' viewBox='0 0 12 8' fill='none'%3E%3Cpath d='M1 1.5L6 6.5L11 1.5' stroke='%238f8c9e' stroke-width='1.8' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E");
+    background-repeat: no-repeat;
+    background-position: right 16px center;
+    border: 1px solid var(--edge-strong);
+    border-radius: 999px;
+    cursor: pointer;
+    transition: border-color 0.2s var(--ease),
+    box-shadow 0.2s var(--ease),
+    transform 0.2s var(--ease);
+}
+
+.filters select:hover {
+    border-color: var(--accent);
+    transform: translateY(-1px);
+}
+
+.filters select:focus-visible {
+    outline: none;
+    border-color: var(--accent);
+    box-shadow: 0 0 0 3px var(--accent-glow);
+}
+
+/* выпадающий список (в Safari/Firefox стилизуется ограниченно) */
+.filters select option {
+    background: var(--surface);
+    color: var(--text);
+}
+
+@media (max-width: 600px) {
+    .filters select {
+        flex: 1 1 calc(50% - 6px);
+        min-width: 0;
+    }
+}

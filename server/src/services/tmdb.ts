@@ -67,36 +67,54 @@ export async function FindByID(movieId: string, type :MediaType) {
     }})
 }
 
-export async function getAllMovies(mediaType :MediaType) {
-    return cached({key:`tmdb:all:${mediaType}`, ttl:3600, fetcher: async ()=> {
-        try {
-            const response = await fetch(
-                `${BASE}discover/${mediaType}`, {
-                    headers: {Authorization: `Bearer ${TMDB_TOKENT}`},
-                });
+export async function getAllMovies(mediaType: MediaType) {
+    return cached({
+        key: `tmdb:all:${mediaType}`,
+        ttl: 3600,
+        fetcher: async () => {
+            const pages = [1, 2, 3, 4, 5,6,7,8,9,10];
 
-            const data = await response.json();
+            const results = await Promise.all(
+                pages.map(async (page) => {
+                    const response = await fetch(
+                        `${BASE}discover/${mediaType}?page=${page}`,
+                        { headers: { Authorization: `Bearer ${TMDB_TOKENT}` } }
+                    );
 
-            return data.results.map((item: MovieCartType) => ({
+                    if (!response.ok) {
+                        throw new Error(`TMDB error: ${response.status}`);
+                    }
+
+                    const data = await response.json();
+                    return data.results;
+                })
+            );
+
+            return results.flat().map((item: MovieCartType) => ({
                 ...item,
                 media_type: mediaType,
             }));
-        } catch (error) {
-            console.error(error);
-        }
-    }})
+        },
+    });
 }
 
 
-export async function getGenre(mediaType: MediaType){
+export async function getGenre(){
     try{
-        const response = await fetch(
-            `${BASE}genre/${mediaType}/list`, {
+        const resMovie = await fetch(
+            `${BASE}genre/movie/list`, {
                 headers: { Authorization: `Bearer ${TMDB_TOKENT}` },
             });
 
-        const data: object = await response.json();
-        return data;
+        const resTv = await fetch(
+            `${BASE}genre/tv/list`, {
+                headers: { Authorization: `Bearer ${TMDB_TOKENT}` },
+            });
+
+        const dataMovie: object = await resMovie.json();
+        const dataTv: object = await resTv.json();
+
+        return {dataMovie, dataTv};
     }catch (error){
         console.error(error);
     }

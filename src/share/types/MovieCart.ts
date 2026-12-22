@@ -4,6 +4,7 @@ export type MovieCartType = {
     name?: string;
     poster_path: string;
     media_type?: "movie" | "tv";
+    genre_ids?: number [] | undefined;
 }
 
 export type MovieDetailsType = MovieCartType & {
@@ -14,7 +15,7 @@ export type MovieDetailsType = MovieCartType & {
     release_date?: string;
     first_air_date?: string;
     runtime?: number;
-    genres?: { id: number; name: string }[];
+    genre?: { id: number; name: string }[];
 };
 export type timeWindow = 'day' | 'week';
 export type MediaType = 'movie' | 'tv';

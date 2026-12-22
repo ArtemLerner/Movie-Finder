@@ -111,7 +111,7 @@ export default function MovieDetails({type, data}: Props){
                     </div>
 
                     <ul className="movie__genres">
-                        {movie.genres?.map((g) => (
+                        {movie.genre?.map(g => (
                             <li key={g.id}>{g.name}</li>
                         ))}
                     </ul>

@@ -2,40 +2,28 @@ import TrendingSection from "../../components/TrendingSection/TrendingSection.ts
 import AllMovies from "../../components/AllMovies/AllMovies.tsx";
 import Filters from "../../components/Filters/Filters.tsx";
 import {useState} from "react";
-import Loading from "../../components/Loading/Loading.tsx";
+import RenderFilterContent from "../../components/RenderFilterContent/RenderFilterContent.tsx";
+import type {MediaType} from "../../share/types/MovieCart.ts";
 
 export default function HomePage() {
-    const [filter, setFilter] = useState<string>()
-    const [loading, setLoading] = useState(false);
+    const [genreId, setGenreId] = useState<number>(0)
+    const [mediaType, setMediaType] = useState<MediaType>('movie')
 
-
-
-    if (filter !== 'All Genres'){
         return (
             <div>
-                <Filters filterGenres={setFilter}/>
-                {
-                    loading ? <Loading/>
-                        :
-                        <div className='movie-cart'>
-                            {/*{filter.map(movie =>*/}
-                            {/*    <MovieCart key={movie.id} data={movie}/>*/}
-                            {/*)}*/}
-                            filter
-                        </div>
+                <Filters genresId={setGenreId} mediaType={setMediaType}/>
+
+                {genreId === 0 ? (
+                    <>
+                    <TrendingSection  mediaType='movie'/>
+                    <TrendingSection  mediaType='tv'/>
+                    <AllMovies mediaType='movie'/>
+                    <AllMovies mediaType='tv'/>
+                    </>
+                ) :
+                    <RenderFilterContent id={genreId} mediaType={mediaType}/>
                 }
             </div>
         )
-    }else{
-        return (
-            <div>
-                <Filters filterGenres={setFilter}/>
 
-                <TrendingSection  mediaType='movie'/>
-                <TrendingSection  mediaType='tv'/>
-                <AllMovies mediaType='movie'/>
-                <AllMovies mediaType='tv'/>
-            </div>
-        )
-    }
 }

@@ -45,20 +45,19 @@ router.get("/all/:mediaType",
     }
 })
 
-router.get("/genres/:mediaType",
-    validate("params", allParams),
+
+router.get("/genres/",
     async (_req, res) => {
-
-        const { mediaType } = res.locals.params
-
         try{
-            const genreMovies = await getGenre( mediaType)
+            const genreMovies = await getGenre()
 
-            if(res) return res.status(200).json({movies_genre: genreMovies});
+            if(res) return res.status(200).json(genreMovies);
         }catch {
             throw new Error("not found");
         }
 })
+
+
 
 router.get("/:type/:id"
     ,validate("params", detailsParams)
