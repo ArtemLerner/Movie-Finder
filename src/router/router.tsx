@@ -6,6 +6,7 @@ import RegisterPage from "../pages/RegisterPage/RegisterPage.tsx";
 import Profile from "../pages/ProfilePage";
 import {ProtectedRouter, GuestRouter} from "../context/AuthRouter.tsx";
 import MovieDetailsPage from "../pages/MovieDetailsPage/MovieDetailsPage.tsx";
+import Footer from "../components/Footer/Footer.tsx";
 
 export function Router() {
 
@@ -20,6 +21,7 @@ export function Router() {
                     <Route path="/register" element={<GuestRouter><RegisterPage/></GuestRouter>} />
                     <Route path="/register" element={<GuestRouter><RegisterPage/></GuestRouter>} />
                 </Routes>
+                <Footer/>
             </BrowserRouter>
     )
 }
